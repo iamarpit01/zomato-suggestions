@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TasteFinder - Fallbacks &amp; Errors</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-fixed": "#e4e2e0",
+                        "inverse-primary": "#ffb3b1",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container": "#f0eded",
+                        "surface-variant": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1c1b1b",
+                        "outline": "#8f6f6e",
+                        "on-secondary-fixed-variant": "#464746",
+                        "background": "#fcf9f8",
+                        "on-tertiary-container": "#fefcfc",
+                        "primary": "#b7122a",
+                        "on-primary-fixed": "#410007",
+                        "tertiary": "#5c5c5c",
+                        "on-primary-container": "#fffbff",
+                        "outline-variant": "#e4bebc",
+                        "primary-container": "#db313f",
+                        "on-surface": "#1c1b1b",
+                        "inverse-on-surface": "#f3f0ef",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#5b403f",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#5e5e5d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary-fixed-dim": "#c8c6c4",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "surface-tint": "#bb162c",
+                        "surface": "#fcf9f8",
+                        "inverse-surface": "#313030",
+                        "primary-fixed": "#ffdad8",
+                        "on-secondary-fixed": "#1b1c1b",
+                        "surface-dim": "#dcd9d9",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "secondary-container": "#e1dfdd",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-secondary-container": "#636361",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary-container": "#747474",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-fixed-variant": "#464747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-lg": "24px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "headline-lg": ["DM Sans"],
+                        "headline-xl-mobile": ["DM Sans"],
+                        "headline-md": ["DM Sans"],
+                        "label-lg": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-xl": ["DM Sans"],
+                        "label-sm": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar to keep it clean */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e2e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c8c6c4;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased pb-safe">
+<!-- TopAppBar (Suppressed for this non-destination view, but structurally present if needed. We will hide it to focus on canvas) -->
+<header class="hidden md:flex justify-between items-center px-margin-desktop py-4 w-full max-w-7xl mx-auto bg-background sticky top-0 z-40">
+<div class="text-headline-lg font-headline-lg font-bold text-primary">TasteFinder</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] flex items-center justify-center text-secondary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] flex items-center justify-center text-secondary hover:text-primary-container transition-colors overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young woman with a warm smile, set against a soft, light background. The lighting is bright and modern, fitting a premium urban application profile picture. The overall aesthetic is clean, inviting, and consistent with a high-end concierge service identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhLnols10LFEWUAU5xThF_0lp4ozTyHo9GlY_3J6NziFRXtE7G6pqdTJpF9jMwgjddJd5_JKoIsY28TrkzVXJ_PL5OyLz6uPg_S27NG7TnYmeemwqAbcSdVFD6LglQFrpkXyot-TDa7qVzxMo0me0bwU_Us6U_K69b_kddL60lOTOT5Fud5FHiEFRqTSMxkyMSvKZOXxgVbGouqBSIpA0oiK1HejopqHt9rFbTq9uNK5AOGIQGURRSBdnvNHVOujJFaOmvoy69QyU8"/>
+</button>
+</div>
+</header>
+<!-- Mobile Top Nav (Simplified for sub-page) -->
+<header class="md:hidden flex items-center px-margin-mobile py-4 w-full bg-background sticky top-0 z-40">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface mr-2">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="text-headline-lg-mobile font-headline-lg-mobile font-bold text-on-surface">Fallbacks &amp; Errors</div>
+</header>
+<main class="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col gap-stack-lg mb-[80px] md:mb-0">
+<h1 class="hidden md:block font-headline-xl text-headline-xl text-on-background mb-stack-md">System States</h1>
+<p class="text-secondary font-body-lg text-body-lg mb-8 max-w-2xl">A composite view demonstrating how the system gracefully handles empty results, degraded AI capabilities, and critical errors while maintaining a premium feel.</p>
+<!-- Bento Grid Layout for States -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- 1. Empty State (Takes up 2 cols on tablet, 1 on desktop) -->
+<section class="md:col-span-2 lg:col-span-1 bg-surface-container-lowest rounded-xl p-stack-lg flex flex-col items-center justify-center text-center min-h-[400px] shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+<!-- Subtle background pattern -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#db313f 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-stack-md z-10 group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-tertiary">restaurant</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm z-10">No restaurants match</h2>
+<p class="font-body-md text-body-md text-secondary mb-stack-lg z-10 max-w-[250px]">
+                    We couldn't find any perfect matches for those specific tastes. Try relaxing your filters or exploring a different area.
+                </p>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg rounded-[12px] px-6 py-3 font-bold hover:bg-primary-container transition-colors z-10">
+                    Adjust filters
+                </button>
+</section>
+<!-- 2. Degraded AI State -->
+<section class="md:col-span-1 lg:col-span-1 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] flex flex-col min-h-[400px] overflow-hidden">
+<!-- Amber Alert Banner -->
+<div class="bg-[#FFF4E5] border-l-4 border-[#FF9800] p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-[#FF9800] mt-0.5">warning</span>
+<div>
+<p class="font-label-lg text-label-lg text-[#663C00] font-bold">AI ranking unavailable</p>
+<p class="font-label-sm text-label-sm text-[#804B00] mt-1">Showing top-rated matches instead based on general popularity.</p>
+</div>
+</div>
+<!-- Degraded Content (Standard Cards instead of AI matches) -->
+<div class="p-stack-md flex-grow flex flex-col gap-stack-md bg-surface-container-low">
+<!-- Standard Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-3 flex gap-3 shadow-sm opacity-80 grayscale-[20%]">
+<div class="w-20 h-20 rounded-md overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Restaurant interior" class="w-full h-full object-cover" data-alt="A warm, inviting view of a modern urban restaurant interior with soft ambient lighting. The setting features wooden tables, subtle modern decor, and a relaxed atmosphere typical of a premium dining spot. The image is styled to match a light-mode, minimalist design system with a focus on high-quality food experiences." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7YCf0lMWN83xgrCFkNlD1EJYHapsudDrlliTHDD2WQJLKfe-yg_ZjkXo6k98LrwbbrBoZKvXIY_PwvZzU0Ln27HZ_gl0uXGa7qOAjCc6bsKMJJOhNJBoOAQxD2EAswRbjTq7-xIk3xRwFRFDMzKSyxMrfwRrKE3zaL-eKMmpWRitVULxpQYMLiRy0flbMJzGyvvFw3MpKwXfzkLJIGOuC5WG2RzkEaAr630vpIckEkKAlP-i0yqoOz4vUI3gzr3Lw6C4WIZCp8pC_"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold line-clamp-1">The Urban Spice</h3>
+<div class="flex items-center gap-1 text-secondary mt-1">
+<span class="material-symbols-outlined text-[14px] fill text-[#FFB400]">star</span>
+<span class="font-label-sm text-label-sm">4.8 (120+)</span>
+</div>
+<p class="font-label-sm text-label-sm text-tertiary mt-1">Indian • ₹₹</p>
+</div>
+</div>
+<!-- Standard Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-3 flex gap-3 shadow-sm opacity-80 grayscale-[20%]">
+<div class="w-20 h-20 rounded-md overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Plated food" class="w-full h-full object-cover" data-alt="A close-up, high-quality shot of an elegantly plated dish in a modern restaurant setting. The food is vibrant and appetizing, contrasting against a clean, white plate and a soft, blurred background. The lighting is bright and natural, enhancing the premium urban food aesthetic of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX_GC9zAIY3MuWs8AOOaB6FdHcj2N1T-vadyQHQPy5TMzuq-tV8u8Pbfh_inml4HjaJs0-6v7rkQ0f1GWG2LidoE1bgCgzSXf9LRmNXvJCIBODRYPYxCkpuYPIW1oTwUKyHB4fpQP8SHCGK12Ygk4dmME6oqUnAWn216TWAMmIyoqRJdUm-UKGGPT50nIb63T5AZfYs_t0cZNmmrPnDKKaBNFcMK26NtrAVhyIdBJBqHT2VlPPWiqZX0k2gDBzUpHtmDn6NrPuQX9I"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold line-clamp-1">Cafe Noir</h3>
+<div class="flex items-center gap-1 text-secondary mt-1">
+<span class="material-symbols-outlined text-[14px] fill text-[#FFB400]">star</span>
+<span class="font-label-sm text-label-sm">4.6 (85)</span>
+</div>
+<p class="font-label-sm text-label-sm text-tertiary mt-1">Continental • ₹₹₹</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. System Error State -->
+<section class="md:col-span-1 lg:col-span-1 bg-error-container rounded-xl p-stack-lg flex flex-col items-center justify-center text-center min-h-[400px] border border-[#ffb4ab]">
+<div class="w-20 h-20 bg-[#ffb4ab] rounded-full flex items-center justify-center mb-stack-md animate-pulse">
+<span class="material-symbols-outlined text-4xl text-on-error-container">error</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-error-container mb-stack-sm">Something went wrong</h2>
+<p class="font-body-md text-body-md text-[#93000a] opacity-80 mb-stack-lg max-w-[250px]">
+                    We're having trouble connecting to the servers right now. Please check your connection and try again.
+                </p>
+<button class="bg-on-error-container text-on-error font-label-lg text-label-lg rounded-[12px] px-6 py-3 font-bold hover:bg-[#690005] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                    Retry
+                </button>
+</section>
+</div>
+</main>
+<!-- Navigation suppressed as this is a specific non-destination view (Fallbacks/Errors showcase) -->
+</body></html>

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Ignore raw data files
+# data/restaurants.csv
+data/*.db
+data/*.sqlite

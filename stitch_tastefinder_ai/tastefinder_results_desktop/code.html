@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TasteFinder - Results</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "secondary-fixed": "#e4e2e0",
+                      "inverse-primary": "#ffb3b1",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#fcf9f8",
+                      "surface-container": "#f0eded",
+                      "surface-variant": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-background": "#1c1b1b",
+                      "outline": "#8f6f6e",
+                      "on-secondary-fixed-variant": "#464746",
+                      "background": "#fcf9f8",
+                      "on-tertiary-container": "#fefcfc",
+                      "primary": "#b7122a",
+                      "on-primary-fixed": "#410007",
+                      "tertiary": "#5c5c5c",
+                      "on-primary-container": "#fffbff",
+                      "outline-variant": "#e4bebc",
+                      "primary-container": "#db313f",
+                      "on-surface": "#1c1b1b",
+                      "inverse-on-surface": "#f3f0ef",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#5b403f",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#5e5e5d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#92001c",
+                      "secondary-fixed-dim": "#c8c6c4",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "surface-tint": "#bb162c",
+                      "surface": "#fcf9f8",
+                      "inverse-surface": "#313030",
+                      "primary-fixed": "#ffdad8",
+                      "on-secondary-fixed": "#1b1c1b",
+                      "surface-dim": "#dcd9d9",
+                      "tertiary-fixed-dim": "#c7c6c6",
+                      "secondary-container": "#e1dfdd",
+                      "tertiary-fixed": "#e4e2e2",
+                      "on-secondary-container": "#636361",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f6f3f2",
+                      "tertiary-container": "#747474",
+                      "surface-container-highest": "#e5e2e1",
+                      "surface-container-high": "#eae7e7",
+                      "on-tertiary-fixed-variant": "#464747"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "unit": "8px",
+                      "stack-sm": "8px",
+                      "stack-lg": "24px",
+                      "margin-desktop": "40px",
+                      "gutter": "16px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["DM Sans"],
+                      "headline-lg": ["DM Sans"],
+                      "headline-xl-mobile": ["DM Sans"],
+                      "headline-md": ["DM Sans"],
+                      "label-lg": ["DM Sans"],
+                      "body-lg": ["DM Sans"],
+                      "headline-xl": ["DM Sans"],
+                      "label-sm": ["DM Sans"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-xl-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest w-full z-40 sticky top-0 shadow-sm border-b border-surface-variant">
+<div class="max-w-[1280px] mx-auto flex justify-between items-center px-margin-desktop py-4 w-full">
+<div class="flex items-center gap-8">
+<h1 class="text-[#E23744] font-headline-xl text-headline-xl font-bold">TasteFinder</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="flex items-center gap-2 text-primary font-label-lg font-bold hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined icon-filled text-[20px]" data-icon="explore">explore</span>
+<span>Discover</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+<span>Matches</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bookmark">bookmark</span>
+<span>Saved</span>
+</a>
+</nav>
+</div>
+<div class="flex items-center gap-6 text-on-background">
+<button aria-label="notifications" class="hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="person" class="hover:text-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="hidden md:inline font-label-lg text-label-lg">Profile</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow max-w-[1280px] mx-auto w-full px-margin-mobile md:px-margin-desktop pb-24 pt-8 flex flex-col gap-8">
+<!-- AI Summary Banner -->
+<section class="bg-surface-bright rounded-xl p-6 border border-primary/20 shadow-[0px_4px_20px_0px_rgba(0,0,0,0.02)] flex gap-4 items-center relative overflow-hidden w-full">
+<div class="absolute -top-10 -right-10 w-48 h-48 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex-shrink-0 bg-primary/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary text-[32px] icon-filled" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">AI Recommendation Summary</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Five strong Italian options in Indiranagar within a medium budget, including family-friendly spots.
+                </p>
+</div>
+</section>
+<!-- Results Grid/List -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Restaurant Card 1 -->
+<article class="bg-surface-container-lowest rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col hover:shadow-lg transition-shadow border border-surface-variant/50">
+<div class="relative w-full aspect-[16/10] bg-surface-variant">
+<img alt="Truffles Restaurant" class="w-full h-full object-cover" data-alt="A warm, inviting Italian cafe interior bustling with families. Wooden tables are filled with plates of pasta and pizza. Soft, ambient lighting creates a cozy, premium minimalist atmosphere. The overall color palette features earthy tones, soft whites, and subtle coral red accents in the decor. Modern urban dining aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Lw6xMoMKhpkiU_wJOPZuyta3dpjLXPHixtz7AclZ757OqPV1O-b41eF9MXZOvMDDc0XKNIF_jLkVcASNbzvm9X4t0Ju1Flng1N4xorMLlLTJKIv8WXTuqTQ4-AWBolF_WHn9xon0-wKxJebuib7WwOO5WTfV21i_Aw8oKM0aPt76SNPqeecOM0cDo0bi2XNYFIm5PB3ZMY1Lrcp_vN6CBzo6EPySDr8yCJBCXP4tEu0loe7aXumNEpGbgQgx6tEqvjSHKNBGEWai"/>
+<!-- Rank Badge -->
+<div class="absolute top-4 left-4 bg-[#D4AF37] text-white px-4 py-1.5 rounded-full flex items-center shadow-md">
+<span class="font-label-lg text-label-lg font-bold">#1 Match</span>
+</div>
+<!-- AI Match Score -->
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md text-on-surface px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-md border border-white/50">
+<span class="material-symbols-outlined text-primary text-[18px] icon-filled" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm font-bold">98% Match</span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-6 flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Truffles</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+                                Indiranagar
+                            </p>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-lg">
+<span class="font-label-lg text-label-lg font-bold text-on-surface text-lg">4.6</span>
+<span class="material-symbols-outlined text-[#F4B400] text-[20px] icon-filled" data-icon="star">star</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">₹1,200 for two</span>
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">Italian</span>
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">Cafe</span>
+</div>
+<!-- AI Explanation Block -->
+<div class="mt-auto bg-primary/5 rounded-xl p-4 flex gap-3 items-start border border-primary/10">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5 icon-filled" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Highly rated Italian with a relaxed vibe; fits your medium budget and family-friendly ask.
+                        </p>
+</div>
+</div>
+</article>
+<!-- Restaurant Card 2 -->
+<article class="bg-surface-container-lowest rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col hover:shadow-lg transition-shadow border border-surface-variant/50">
+<div class="relative w-full aspect-[16/10] bg-surface-variant">
+<img alt="Toit Restaurant" class="w-full h-full object-cover" data-alt="A lively urban brewpub setting with a focus on a large, artisanal wood-fired pizza in the foreground. The background is slightly blurred showing wooden interiors and warm, low-key lighting. The scene feels premium yet casual, using a palette of deep browns, golden lighting, and high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0wGDUbzYf_ohUYA0k2G8e8LLqG2MGEMDIjXFNUX_w1h4JgMb8Qk56fnLJBmUAcEnKIYmTS3V_3e7c9EpbRfSc3z6tKpn0dkVYJFdJvML4D67qeifRXLbK97CWTbCuxcyyWM_twtFfM4BhdjeUT2T10uzui8i6lxfF1NR4SrNbKH9nlqdo2HhVsY_z45WFXNkG6fwBuO-BHV6ruoBwDYqMjyT1eWLrrYuIc5EfPjVe_GZPf9oHy9y7lL1H5aqyNjv2rWdzPpdufpQF"/>
+<!-- Rank Badge -->
+<div class="absolute top-4 left-4 bg-surface-variant/95 backdrop-blur-md text-on-surface px-4 py-1.5 rounded-full flex items-center shadow-md">
+<span class="font-label-lg text-label-lg font-bold">#2</span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-6 flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Toit</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+                                Indiranagar
+                            </p>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-lg">
+<span class="font-label-lg text-label-lg font-bold text-on-surface text-lg">4.4</span>
+<span class="material-symbols-outlined text-[#F4B400] text-[20px] icon-filled" data-icon="star">star</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">₹1,500 for two</span>
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">Italian</span>
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">Pizza</span>
+</div>
+<!-- AI Explanation Block -->
+<div class="mt-auto bg-surface-container-low rounded-xl p-4 flex gap-3 items-start border border-primary/10">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5 icon-filled" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Popular brewpub with strong Italian menu; great for groups.
+                        </p>
+</div>
+</div>
+</article>
+<!-- Restaurant Card 3 -->
+<article class="bg-surface-container-lowest rounded-[24px] shadow-[0px_4px_24px_0px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col hover:shadow-lg transition-shadow border border-surface-variant/50">
+<div class="relative w-full aspect-[16/10] bg-surface-variant">
+<img alt="Little Italy Restaurant" class="w-full h-full object-cover" data-alt="A clean, minimalist Italian restaurant table setting featuring a beautifully plated pasta dish. High-key lighting emphasizing pure whites, soft natural daylight, and the vibrant colors of the food. A sophisticated, serene dining atmosphere with subtle coral accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA2Uvd6Nm89zQMdL2UZvCpmkLWikudwm4ipn8ITj77jzeRyvATglfEuS3osYVf0NkUsB0XhLvu8YNK4kJ_idiDnVzvlatwc94dPHKID_oGaPPl1PyW4oAQD9oID597Oz1WE-21b16zCDyYk1JhMPKfBrp6axj_cc9whFZpLBMHvOIRa6T0mLMcNzfId8_-ZrgTSScBe-ePje5gm-ixkFI2TCa-RXIFYRNHuIgpEZMJvvEbtTYSEGS9MR2Rgl50Eh7hQz4pY9GDTN6a"/>
+<!-- Rank Badge -->
+<div class="absolute top-4 left-4 bg-surface-variant/95 backdrop-blur-md text-on-surface px-4 py-1.5 rounded-full flex items-center shadow-md">
+<span class="font-label-lg text-label-lg font-bold">#3</span>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-6 flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Little Italy</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+                                Indiranagar
+                            </p>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-lg">
+<span class="font-label-lg text-label-lg font-bold text-on-surface text-lg">4.3</span>
+<span class="material-symbols-outlined text-[#F4B400] text-[20px] icon-filled" data-icon="star">star</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">₹900 for two</span>
+<span class="bg-surface-container-low border border-surface-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm text-on-surface-variant">Italian</span>
+</div>
+<!-- AI Explanation Block -->
+<div class="mt-auto bg-surface-container-low rounded-xl p-4 flex gap-3 items-start border border-primary/10">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5 icon-filled" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Dedicated Italian spot within budget with consistent ratings.
+                        </p>
+</div>
+</div>
+</article>
+</div>
+<!-- Footer / Search Details Panel -->
+<div class="mt-4 bg-surface-container-low rounded-xl border border-surface-variant overflow-hidden max-w-2xl">
+<button class="w-full p-4 flex justify-between items-center bg-surface-container-lowest text-on-background hover:bg-surface-bright transition-colors" onclick="document.getElementById('search-details').classList.toggle('hidden')">
+<span class="font-label-lg text-label-lg font-semibold">Search details</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden p-4 bg-surface-container-lowest border-t border-surface-variant" id="search-details">
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant px-3 py-1.5 rounded-md font-label-sm text-label-sm text-on-surface">Location: Indiranagar</span>
+<span class="bg-surface-variant px-3 py-1.5 rounded-md font-label-sm text-label-sm text-on-surface">Cuisine: Italian</span>
+<span class="bg-surface-variant px-3 py-1.5 rounded-md font-label-sm text-label-sm text-on-surface">Budget: Medium</span>
+<span class="bg-surface-variant px-3 py-1.5 rounded-md font-label-sm text-label-sm text-on-surface">Vibe: Family-friendly</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TasteFinder - Search Preferences</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "secondary-fixed": "#e4e2e0",
+                      "inverse-primary": "#ffb3b1",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#fcf9f8",
+                      "surface-container": "#f0eded",
+                      "surface-variant": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-background": "#1c1b1b",
+                      "outline": "#8f6f6e",
+                      "on-secondary-fixed-variant": "#464746",
+                      "background": "#fcf9f8",
+                      "on-tertiary-container": "#fefcfc",
+                      "primary": "#b7122a",
+                      "on-primary-fixed": "#410007",
+                      "tertiary": "#5c5c5c",
+                      "on-primary-container": "#fffbff",
+                      "outline-variant": "#e4bebc",
+                      "primary-container": "#db313f",
+                      "on-surface": "#1c1b1b",
+                      "inverse-on-surface": "#f3f0ef",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#5b403f",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#5e5e5d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#92001c",
+                      "secondary-fixed-dim": "#c8c6c4",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "surface-tint": "#bb162c",
+                      "surface": "#fcf9f8",
+                      "inverse-surface": "#313030",
+                      "primary-fixed": "#ffdad8",
+                      "on-secondary-fixed": "#1b1c1b",
+                      "surface-dim": "#dcd9d9",
+                      "tertiary-fixed-dim": "#c7c6c6",
+                      "secondary-container": "#e1dfdd",
+                      "tertiary-fixed": "#e4e2e2",
+                      "on-secondary-container": "#636361",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f6f3f2",
+                      "tertiary-container": "#747474",
+                      "surface-container-highest": "#e5e2e1",
+                      "surface-container-high": "#eae7e7",
+                      "on-tertiary-fixed-variant": "#464747"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "unit": "8px",
+                      "stack-sm": "8px",
+                      "stack-lg": "24px",
+                      "margin-desktop": "40px",
+                      "gutter": "16px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "DM Sans"
+                      ],
+                      "headline-lg": [
+                              "DM Sans"
+                      ],
+                      "headline-xl-mobile": [
+                              "DM Sans"
+                      ],
+                      "headline-md": [
+                              "DM Sans"
+                      ],
+                      "label-lg": [
+                              "DM Sans"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ],
+                      "headline-xl": [
+                              "DM Sans"
+                      ],
+                      "label-sm": [
+                              "DM Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2 text-primary dark:text-primary-fixed-dim">
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold">TasteFinder</span>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-secondary dark:text-secondary-fixed hover:text-primary-container transition-colors active:scale-95 transition-transform p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-secondary dark:text-secondary-fixed hover:text-primary-container transition-colors active:scale-95 transition-transform p-2">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-stack-lg max-w-4xl mx-auto w-full mb-24 md:mb-0">
+<!-- Header Section -->
+<section class="text-center mb-stack-lg flex flex-col items-center">
+<img alt="TasteFinder Logo" class="h-16 w-auto mb-4 object-contain" src="data:image/png;base64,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"/>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile md:font-headline-xl md:text-headline-xl text-on-background mb-2">Find Your Perfect Bite</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl mx-auto">Personalized picks from real Zomato data — filtered by you, ranked by AI</p>
+</section>
+<!-- Form Section (Bento/Card Style) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_0px_rgba(0,0,0,0.04)] p-6 md:p-8 mb-stack-lg border border-surface-variant/30 relative overflow-hidden">
+<!-- Subtle AI Glow Decor -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-gutter relative z-10">
+<!-- Location Field -->
+<div class="flex flex-col gap-unit col-span-1 md:col-span-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="location">Where are you looking?</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">location_on</span>
+<input class="w-full bg-[#F1F1F1] rounded-[12px] border-none py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:bg-white transition-all placeholder:text-secondary-fixed-dim" id="location" placeholder="e.g. Indiranagar, Koramangala" type="text" value="Indiranagar"/>
+</div>
+</div>
+<!-- Budget Field -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-lg text-label-lg text-on-surface">Budget</label>
+<div class="flex gap-2">
+<label class="flex-1">
+<input class="peer sr-only" name="budget" type="radio" value="low"/>
+<div class="cursor-pointer text-center py-2 px-3 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-colors">₹ Low</div>
+</label>
+<label class="flex-1">
+<input checked="" class="peer sr-only" name="budget" type="radio" value="med"/>
+<div class="cursor-pointer text-center py-2 px-3 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-colors">₹₹ Med</div>
+</label>
+<label class="flex-1">
+<input class="peer sr-only" name="budget" type="radio" value="high"/>
+<div class="cursor-pointer text-center py-2 px-3 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-colors">₹₹₹ High</div>
+</label>
+</div>
+</div>
+<!-- Cuisine Field -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-lg text-label-lg text-on-surface" for="cuisine">Cuisine</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">restaurant</span>
+<select class="w-full bg-[#F1F1F1] rounded-[12px] border-none py-3 pl-10 pr-10 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:bg-white transition-all appearance-none" id="cuisine">
+<option selected="" value="italian">Italian</option>
+<option value="north_indian">North Indian</option>
+<option value="chinese">Chinese</option>
+<option value="cafe">Cafe</option>
+<option value="south_indian">South Indian</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Min Rating Field -->
+<div class="flex flex-col gap-unit col-span-1 md:col-span-2 mt-2">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg text-on-surface" for="rating">Minimum Zomato Rating</label>
+<span class="font-headline-md text-headline-md text-primary bg-primary/10 px-2 py-1 rounded-md" id="rating-val">4.0+</span>
+</div>
+<input class="w-full accent-primary h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer" id="rating" max="5.0" min="3.0" oninput="document.getElementById('rating-val').innerText = this.value + '+'" step="0.1" type="range" value="4.0"/>
+<div class="flex justify-between text-xs text-secondary mt-1">
+<span>3.0</span>
+<span>5.0</span>
+</div>
+</div>
+<!-- Additional Preferences (Chips) -->
+<div class="flex flex-col gap-unit col-span-1 md:col-span-2 mt-2">
+<label class="font-label-lg text-label-lg text-on-surface">Vibe &amp; Extras</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary hover:bg-surface-variant transition-colors" type="button">Outdoor Seating</button>
+<button class="px-4 py-2 rounded-full border border-primary bg-primary font-label-sm text-label-sm text-white transition-colors" type="button">Family-Friendly</button>
+<button class="px-4 py-2 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary hover:bg-surface-variant transition-colors" type="button">Pet-Friendly</button>
+<button class="px-4 py-2 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary hover:bg-surface-variant transition-colors" type="button">Live Music</button>
+<button class="px-4 py-2 rounded-full border border-surface-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary hover:bg-surface-variant transition-colors" type="button">Drinks</button>
+</div>
+</div>
+<!-- Number of Results -->
+<div class="flex flex-col gap-unit col-span-1 md:col-span-2 mt-2">
+<label class="font-label-lg text-label-lg text-on-surface">How many options do you want?</label>
+<div class="flex gap-2">
+<label class="flex-1">
+<input class="peer sr-only" name="results" type="radio" value="3"/>
+<div class="cursor-pointer text-center py-2 rounded-lg bg-[#F1F1F1] font-body-md text-body-md text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-colors">Top 3</div>
+</label>
+<label class="flex-1">
+<input checked="" class="peer sr-only" name="results" type="radio" value="5"/>
+<div class="cursor-pointer text-center py-2 rounded-lg bg-[#F1F1F1] font-body-md text-body-md text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-colors">Top 5</div>
+</label>
+<label class="flex-1">
+<input class="peer sr-only" name="results" type="radio" value="10"/>
+<div class="cursor-pointer text-center py-2 rounded-lg bg-[#F1F1F1] font-body-md text-body-md text-secondary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-colors">Top 10</div>
+</label>
+</div>
+</div>
+<!-- CTA -->
+<div class="col-span-1 md:col-span-2 mt-stack-md pt-stack-sm border-t border-surface-variant/50">
+<button class="w-full bg-primary hover:bg-primary-fixed-variant text-white font-headline-md text-headline-md rounded-[12px] py-4 flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined icon-fill text-xl">auto_awesome</span>
+                        Get Recommendations
+                    </button>
+</div>
+</form>
+</section>
+<!-- Bottom Illustration/Text -->
+<section class="flex flex-col items-center justify-center py-stack-md opacity-80">
+<div class="w-24 h-24 mb-4 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary">manage_search</span>
+</div>
+<p class="font-body-md text-body-md text-secondary text-center">Set your preferences and we'll find the best spots for you.</p>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container-lowest dark:bg-surface-dim fixed bottom-0 w-full z-50 rounded-t-xl shadow-[0px_-4px_20px_0px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center px-4 py-3 pb-safe">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-150 transition-all">
+<span class="material-symbols-outlined icon-fill">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Discover</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1 hover:bg-surface-container-high transition-all rounded-full">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Matches</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1 hover:bg-surface-container-high transition-all rounded-full">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-sm text-label-sm mt-1">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-4 py-1 hover:bg-surface-container-high transition-all rounded-full">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>

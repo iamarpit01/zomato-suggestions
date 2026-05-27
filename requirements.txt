@@ -1,0 +1,9 @@
+pandas
+datasets
+python-dotenv
+requests
+huggingface-hub
+google-genai
+google-generativeai
+fastapi
+uvicorn
